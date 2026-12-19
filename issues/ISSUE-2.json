@@ -5,9 +5,10 @@
   "product_id": "larkspur-pantry-01a29017",
   "title": "Change order larkspur-change-1 (1.1.0)",
   "kind": "change",
-  "status": "open",
+  "status": "closed",
   "created_at": "2026-12-19T21:19:01.797Z",
   "github_issue_number": 2,
   "github_issue_url": "https://github.com/mehretu-delivery-bot/larkspur-pantry-01a29017/issues/2",
-  "description": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+  "description": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+  "closed_at": "2026-12-19T21:32:48.355Z"
 }
