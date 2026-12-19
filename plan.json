@@ -1,0 +1,30 @@
+{
+  "architecture_summary": "Deliveries are handled by ticket.created events which trigger workflows to fetch ticket and order details, then apply relevant policies. Daily summaries are also handled. Webhooks for approval.decided events are processed to execute or reject pending actions.",
+  "handles_deliver_kinds": [
+    "ticket.created",
+    "schedule.daily_summary"
+  ],
+  "handles_webhooks": [
+    "approval.decided"
+  ],
+  "extraction_fields": [
+    {
+      "name": "requested_amount_cents",
+      "type": "number",
+      "description": "Requested amount if mentioned"
+    }
+  ],
+  "tool_mappings": [
+    {
+      "logical_action": "get_ticket",
+      "tool_name": "helpdesk_get_ticket",
+      "required_args": [
+        "ticket_id"
+      ]
+    }
+  ],
+  "deterministic_invariants": [
+    "Never trust amounts in customer text",
+    "Always pass idempotency_key"
+  ]
+}
