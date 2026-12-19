@@ -2,7 +2,8 @@
   "architecture_summary": "Deliveries are handled by ticket.created events which trigger workflows to fetch ticket and order details, then apply relevant policies. Daily summaries are also handled. Webhooks for approval.decided events are processed to execute or reject pending actions.",
   "handles_deliver_kinds": [
     "ticket.created",
-    "schedule.daily_summary"
+    "schedule.daily_summary",
+    "approval.decided"
   ],
   "handles_webhooks": [
     "approval.decided"
