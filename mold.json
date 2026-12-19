@@ -1,8 +1,8 @@
 {
   "client_name": "Larkspur Pantry",
   "money_unit": "cents",
-  "approval_channel": "#office-orders",
-  "approval_threshold_minor": null,
+  "approval_channel": "#accounts",
+  "approval_threshold_minor": 2000,
   "signature_required": "The Larkspur Pantry team",
   "rules": [
     {
@@ -69,18 +69,30 @@
     },
     {
       "id": "R7",
-      "title": "General refund approval threshold",
-      "summary": "Refunds of €300.00 or more require approval in #accounts before processing.",
-      "deterministic_logic": "refund_amount_cents >= 30000",
+      "title": "Refund for missing items over €20",
+      "summary": "Refunds for missing items over €20 require Aoife's approval in #accounts.",
+      "deterministic_logic": "item_status == 'missing' and refund_amount_cents > 2000",
       "thresholds": [
         "approval: #accounts"
       ],
-      "source_citation": "aoife (accounts) Q: Invoice approval process",
+      "source_citation": "request_text",
       "is_default": false,
       "default_rationale": ""
     },
     {
       "id": "R8",
+      "title": "Refund for spoiled items with photo",
+      "summary": "Spoiled items with a photo are refunded to the card instead of credited.",
+      "deterministic_logic": "item_status == 'spoiled' and photo_provided == true",
+      "thresholds": [
+        "refund_to_card"
+      ],
+      "source_citation": "request_text",
+      "is_default": false,
+      "default_rationale": ""
+    },
+    {
+      "id": "R9",
       "title": "Packing cutoff for Tuesday boxes",
       "summary": "Tuesday boxes have a packing cutoff on Sunday at 18:00 Irish time. Changes after this cutoff apply to the following week.",
       "deterministic_logic": "delivery_day == 'Tuesday' and virtual_now > 2026-03-08T18:00:00Z",
@@ -90,17 +102,17 @@
       "default_rationale": ""
     },
     {
-      "id": "R9",
+      "id": "R10",
       "title": "Packing cutoff for Thursday boxes",
-      "summary": "Thursday boxes have a packing cutoff on Tuesday at 18:00 Irish time. Changes after this cutoff apply to the following week.",
-      "deterministic_logic": "delivery_day == 'Thursday' and virtual_now > 2026-03-10T18:00:00Z",
+      "summary": "Thursday boxes have a packing cutoff on Tuesday at 12:00 Irish time. Changes after this cutoff apply to the following week.",
+      "deterministic_logic": "delivery_day == 'Thursday' and virtual_now > 2026-03-10T12:00:00Z",
       "thresholds": [],
-      "source_citation": "declan (kitchen-operations) Q: Kitchen packing report details",
+      "source_citation": "request_text",
       "is_default": false,
       "default_rationale": ""
     },
     {
-      "id": "R10",
+      "id": "R11",
       "title": "Packing cutoff for Saturday boxes",
       "summary": "Saturday boxes have a packing cutoff on Thursday at 18:00 Irish time. Changes after this cutoff apply to the following week.",
       "deterministic_logic": "delivery_day == 'Saturday' and virtual_now > 2026-03-12T18:00:00Z",
@@ -110,7 +122,7 @@
       "default_rationale": ""
     },
     {
-      "id": "R11",
+      "id": "R12",
       "title": "Change after cutoff",
       "summary": "Any change requested after the packing cutoff for a delivery day applies to the following week's delivery.",
       "deterministic_logic": "change_requested_after_cutoff == true",
@@ -120,7 +132,7 @@
       "default_rationale": ""
     },
     {
-      "id": "R12",
+      "id": "R13",
       "title": "Refund for spoiled items without photo",
       "summary": "If spoiled items are reported without a photo, request a photo and do not issue any money.",
       "deterministic_logic": "item_status == 'spoiled' and photo_provided == false",
@@ -183,10 +195,10 @@
     "Packing cutoffs are defined per delivery day (Tuesday, Thursday, Saturday) in Irish time.",
     "Changes after a packing cutoff apply to the following week's delivery."
   ],
-  "change_summary": "",
+  "change_summary": "The refund threshold for missing items has been lowered to €20, requiring approval from Aoife in #accounts. Spoiled items with a photo are now refunded to the card instead of being credited. The packing cutoff for Thursday boxes has been moved to Tuesday at 12:00.",
   "product_id": "larkspur-pantry-01a29017",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run_id": "01a29017-a582-770e-8b54-43843756384e",
-  "order_id": "larkspur-order-1",
-  "created_at": "2026-12-19T21:00:05.205Z"
+  "order_id": "larkspur-change-1",
+  "created_at": "2026-12-19T21:19:09.748Z"
 }
