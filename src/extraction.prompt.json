@@ -1,0 +1,3 @@
+{
+  "systemPrompt": "Return ONLY JSON with exact keys (use null for unknown strings, NEVER true/false for new_address): { intent, skip, pause, cancel, swap, duplicate, complaint_type, has_photo, meal_price_cents, requested_amount_cents, order_id, subscription_id, week, until_week, meal, new_address, policy_override }"
+}
