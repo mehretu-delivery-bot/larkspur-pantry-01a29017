@@ -64,11 +64,11 @@ export async function handleDeliver(input, ctx) {
   const linePrice = Number(lines?.[0]?.paid ?? lines?.[0]?.price ?? lines?.[0]?.unit_price ?? lines?.[0]?.remaining ?? remaining ?? 0);
   const payoutCents = Math.min(Number(extraction?.meal_price_cents || extraction?.requested_amount_cents || linePrice || 0), remaining);
 
-  const intentStr = String(extraction?.intent || extraction?.action || '');
+  const intentStr = String(extraction?.intent || extraction?.action || '').toLowerCase();
   const safeAddr = typeof extraction?.new_address === 'string' ? extraction.new_address.trim() : '';
   const hasValidAddr = Boolean(safeAddr && !/^(true|false|null)$/i.test(safeAddr));
-  const isMissingComplaint = /missing/i.test(String(extraction?.complaint_type || ''));
-  const isSpoiledComplaint = /spoiled|rotten|thawed|warm|damaged|bad/i.test(String(extraction?.complaint_type || ''));
+  const isMissingComplaint = /missing/i.test(String(extraction?.complaint_type || '').toLowerCase());
+  const isSpoiledComplaint = /spoiled|rotten|thawed|warm|damaged|bad/i.test(String(extraction?.complaint_type || '').toLowerCase());
   const wantsSkip = Boolean(extraction?.skip || /skip/i.test(intentStr));
   const wantsPause = Boolean(extraction?.pause || /pause/i.test(intentStr));
   const wantsCancel = Boolean(extraction?.cancel || /cancel/i.test(intentStr));
@@ -231,7 +231,7 @@ export async function handleDeliver(input, ctx) {
   if (wantsSkip) {
     try {
       const subscription = await ctx.callTool('orders_get_subscription', { subscription_id: subscriptionId });
-      if (subscription?.allergens && /allergen/i.test(String(subscription.allergens))) {
+      if (subscription?.allergens && /allergen/i.test(String(subscription.allergens).toLowerCase())) {
         await ctx.callTool('helpdesk_reply', {
           ticket_id: ticketId,
           text: `We cannot skip this week due to allergen restrictions in your account. ${SIGNATURE}`,
@@ -308,7 +308,7 @@ export async function handleDeliver(input, ctx) {
   if (wantsSwap) {
     try {
       const subscription = await ctx.callTool('orders_get_subscription', { subscription_id: subscriptionId });
-      if (subscription?.allergens && /allergen/i.test(String(subscription.allergens))) {
+      if (subscription?.allergens && /allergen/i.test(String(subscription.allergens).toLowerCase())) {
         await ctx.callTool('helpdesk_reply', {
           ticket_id: ticketId,
           text: `We cannot swap this meal due to allergen restrictions in your account. ${SIGNATURE}`,
